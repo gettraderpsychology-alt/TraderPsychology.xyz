@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TraderPsychology.xyz — Master Your Mind. Trade With Discipline.</title>
+<meta name="claude:search" content="Dark, minimalist editorial website for TraderPsychology.xyz, a publication about trading psychology, emotional discipline and trader mindset. Browse featured articles, category cards, a newsletter signup and a clean reading view. Styled like a premium financial magazine in black and white.">
+<meta name="description" content="Trading psychology, emotional discipline, risk management and trader mindset. Master your mind. Trade with discipline.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--panel:#101010;--line:#242424;--text:#f5f5f5;--mute:#9b9b9b;--em:#34d399;
+--sans:'Archivo','Helvetica Neue',Arial,sans-serif;--serif:'Newsreader',Georgia,'Times New Roman',serif;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--sans);margin:0;letter-spacing:-.02em;line-height:1.02}
+.ui{font-family:var(--sans)}
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(5,5,5,.92);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:32px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;font:700 15px var(--sans);letter-spacing:.01em}
+.logo svg{width:44px;height:44px}
+.links{display:flex;gap:30px;margin-left:auto;font:500 14px var(--sans)}
+.links a{color:var(--mute);transition:color .2s}.links a:hover{color:var(--text)}
+.icon{background:none;border:0;color:var(--text);cursor:pointer;padding:8px;display:grid;place-items:center;border-radius:50%}
+.icon:hover{color:var(--em)}
+.btn{display:inline-block;font:600 14px var(--sans);padding:13px 24px;border:1px solid #fff;background:none;color:#fff;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:#fff;color:#000}
+.btn.solid{background:#fff;color:#000}.btn.solid:hover{background:#d9d9d9;border-color:#d9d9d9}
+.btn.sm{padding:9px 18px;font-size:13px}
+.burger{display:none}
+#searchbar{display:none;border-bottom:1px solid var(--line);background:var(--panel)}
+#searchbar.open{display:block}
+#searchbar input{width:100%;background:none;border:0;color:var(--text);font:400 20px var(--serif);padding:20px 0}
+#searchbar input:focus{outline:none}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.hero .wrap{position:relative;padding-top:clamp(80px,13vw,170px);padding-bottom:clamp(80px,11vw,150px)}
+.hero h1{font-weight:800;font-size:clamp(44px,8.2vw,112px);text-transform:uppercase;line-height:.95;max-width:11ch}
+.hero h1 span{display:block;color:#fff}.hero h1 span+span{color:#7c7c7c}
+.hero p{max-width:540px;color:var(--mute);font-size:21px;margin:36px 0 40px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+/* sections */
+section{padding:clamp(70px,9vw,120px) 0;border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.head h2{font-size:clamp(30px,4vw,48px);font-weight:700}
+.head p{color:var(--mute);margin:0;max-width:380px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.cat{padding:34px 28px 40px;border-right:1px solid var(--line);background:var(--bg);transition:background .25s;display:flex;flex-direction:column;gap:14px;min-height:260px}
+.cat:last-child{border-right:0}.cat:hover{background:var(--panel)}
+.cat svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.5;margin-bottom:auto}
+.cat h3{font-size:23px;font-weight:700;letter-spacing:-.01em}
+.cat p{margin:0;color:var(--mute);font-size:17px;line-height:1.5}
+.cat:hover h3{text-decoration:underline;text-decoration-color:var(--em);text-underline-offset:6px;text-decoration-thickness:2px}
+/* articles */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 32px}
+.card{display:block}.card.lead{grid-column:span 2;grid-row:span 2}
+.thumb{background:var(--panel);border:1px solid var(--line);aspect-ratio:16/10;overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block;transition:transform .6s}
+.card:hover .thumb svg{transform:scale(1.03)}
+.meta{font:500 13px var(--sans);color:var(--mute);margin:18px 0 8px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:-.01em;line-height:1.15}
+.card.lead h3{font-size:clamp(32px,3.6vw,46px)}
+.card p{color:var(--mute);margin:10px 0 0;font-size:17px;line-height:1.5}
+.card:hover h3{text-decoration:underline;text-decoration-color:var(--em);text-underline-offset:5px;text-decoration-thickness:1px}
+#empty{display:none;color:var(--mute);margin-top:24px}
+/* philosophy */
+.phil{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:start}
+.phil h2{font-size:clamp(36px,5.2vw,68px);font-weight:800}
+.phil .lede{color:var(--mute);font-size:21px;margin:28px 0 0;max-width:520px}
+.pillars div{padding:24px 0;border-top:1px solid var(--line)}.pillars div:last-child{border-bottom:1px solid var(--line)}
+.pillars h3{font:700 20px var(--sans);letter-spacing:-.01em;margin-bottom:6px}
+.pillars p{margin:0;color:var(--mute);font-size:17px;line-height:1.5}
+/* newsletter */
+.news{text-align:center;background:var(--panel)}
+.news h2{font-size:clamp(34px,5vw,60px);font-weight:800;max-width:14ch;margin:0 auto}
+.news p{color:var(--mute);margin:22px auto 36px;max-width:440px;font-size:20px}
+.form{display:flex;max-width:520px;margin:0 auto;border:1px solid #555;transition:border-color .2s}
+.form:focus-within{border-color:var(--em)}
+.form input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:400 18px var(--serif);padding:0 20px}
+.form input:focus{outline:none}
+.form button{border:0}
+#msg{min-height:26px;margin-top:16px;color:var(--mute);font:500 14px var(--sans)}
+/* footer */
+footer{padding:56px 0 48px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.foot nav{display:flex;gap:26px;font:500 14px var(--sans);color:var(--mute);flex-wrap:wrap}
+.foot nav a:hover{color:var(--text)}
+.copy{margin-top:40px;color:#6f6f6f;font:400 13px var(--sans)}
+/* reader */
+#reader{display:none;padding:70px 0 100px}
+body.reading #home{display:none}body.reading #reader{display:block}
+.read{max-width:680px;margin:0 auto;padding:0 24px}
+.back{font:500 14px var(--sans);color:var(--mute)}.back:hover{color:var(--text)}
+.read h1{font-size:clamp(38px,6vw,64px);font-weight:800;margin:40px 0 24px}
+.read .dek{font-size:24px;color:var(--mute);line-height:1.4;margin:0 0 28px}
+.read .meta{margin:0 0 40px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.read .thumb{margin:0 -60px 44px}
+.read p.b{font-size:20px;line-height:1.75;margin:0 0 1.4em}
+@media(max-width:900px){.cats{grid-template-columns:1fr 1fr}.cat:nth-child(2){border-right:0}.cat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.grid{grid-template-columns:1fr 1fr}.card.lead{grid-column:span 2;grid-row:auto}.phil{grid-template-columns:1fr;gap:48px}.read .thumb{margin:0 0 40px}}
+@media(max-width:760px){.links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 28px 16px;font-size:17px}
+.links.open{display:flex}.links a{padding:14px 0;border-bottom:1px solid var(--line)}.burger{display:grid}.nav{gap:6px}.nav .btn{margin-left:auto}.nav .icon+.btn{margin-left:0}.logo span{display:none}.logo{margin-right:auto}}
+@media(max-width:560px){.wrap{padding:0 20px}.cats,.grid{grid-template-columns:1fr}.card.lead{grid-column:auto}.cat{border-right:0;border-bottom:1px solid var(--line);min-height:0}.cat:last-child{border-bottom:0}.cat svg{margin-bottom:12px}.form{flex-direction:column;border:0;gap:10px}.form input{border:1px solid #555;padding:16px 18px}.btn{text-align:center}.hero p{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tp" viewBox="0 0 100 100"><path fill="#fff" d="M12 28h39l-8 9H31v34l-9 10V37h-14zM54 28l-8 9h6zM57 28h14c14 0 22 9 22 20 0 12-9 20-22 20h-9l-8 6h-4l10-9c6 0 11-3 11-9 0-5-4-9-11-9h-9l-3-1z"/><rect x="40" y="55" width="9" height="30" fill="#fff"/><rect x="58" y="52" width="5" height="12" fill="#fff"/></symbol></svg>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="TraderPsychology.xyz home"><svg><use href="#tp"/></svg><span>TraderPsychology</span></a>
+  <nav class="links" id="links" aria-label="Main">
+   <a href="#top" data-home>Home</a><a href="#articles">Articles</a><a href="#psychology">Psychology</a><a href="#strategies">Strategies</a><a href="#about">About</a>
+  </nav>
+  <button class="icon" id="sbtn" aria-label="Search articles" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <a class="btn sm" href="#subscribe">Subscribe</a>
+  <button class="icon burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M4 8h16M4 16h16"/></svg></button>
+ </div>
+ <div id="searchbar"><div class="wrap"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles"></div></div>
+</header>
+
+<main id="home">
+ <div class="hero" id="top">
+  <svg class="bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff">
+   <g stroke-opacity=".13" stroke-width="1.6">
+    <path d="M700 330c-20-60 20-115 80-110 30-45 110-50 140-5 60-15 110 35 95 85 40 30 30 95-10 110 5 45-35 80-80 70-15 40-75 50-100 15-35 25-90 10-97-33-48-7-68-60-43-90-15-15 0-30 15-42z"/>
+    <path d="M790 225c10 40-10 60-30 85M920 215c-10 30 0 55 25 70M860 280c-30 10-50 35-45 70M900 400c-10-30 10-55 40-60M800 430c10-25 30-35 60-30M960 330c-20 5-35 25-30 45"/>
+   </g>
+   <g stroke-opacity=".2" stroke-width="1.5"><polyline points="0,560 120,520 220,540 340,470 450,490 560,410 680,440 790,360 900,380 1010,290 1120,310 1200,240"/></g>
+   <g stroke-opacity=".12" stroke-width="1.5" fill="#fff" fill-opacity=".05">
+    <path d="M980 560v90M980 590h0"/><rect x="968" y="580" width="24" height="40"/>
+    <path d="M1030 520v100"/><rect x="1018" y="540" width="24" height="50"/>
+    <path d="M1080 470v110"/><rect x="1068" y="490" width="24" height="60"/>
+    <path d="M1130 410v120"/><rect x="1118" y="430" width="24" height="70"/>
+    <path d="M930 590v60"/><rect x="918" y="600" width="24" height="30"/>
+   </g>
+  </svg>
+  <div class="wrap">
+   <h1><span>Master your mind.</span><span>Control your trades.</span></h1>
+   <p>Trading success starts between your ears. Develop the discipline, emotional control, and mental clarity required to become a consistent trader.</p>
+   <div class="cta"><a class="btn solid" href="#articles">Explore Articles</a><a class="btn" href="#about">Build Your Mindset</a></div>
+  </div>
+ </div>
+
+ <section id="psychology"><div class="wrap">
+  <div class="head"><h2>Four pillars of a disciplined trader</h2><p>Start with the area where your trading breaks down most often.</p></div>
+  <div class="cats">
+   <a class="cat" href="#articles"><svg viewBox="0 0 32 32"><path d="M16 4c-5 0-9 4-9 9 0 3 1 5 3 7v4h8v-4c2-2 3-4 3-7 0-5-4-9-9-9zM12 28h8"/></svg><h3>Trading Psychology</h3><p>Understand the mental game behind trading.</p></a>
+   <a class="cat" href="#articles"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg><h3>Emotional Discipline</h3><p>Control fear, greed, and impulsive decisions.</p></a>
+   <a class="cat" id="strategies" href="#articles"><svg viewBox="0 0 32 32"><path d="M4 26c4 0 5-18 12-18s8 18 12 18M4 26h24"/></svg><h3>Risk Management</h3><p>Think in probabilities, not outcomes.</p></a>
+   <a class="cat" href="#articles"><svg viewBox="0 0 32 32"><path d="M5 25 12 17l5 4 10-13M20 8h7v7"/></svg><h3>Trader Mindset</h3><p>Build patience, confidence, and consistency.</p></a>
+  </div>
+ </div></section>
+
+ <section id="articles"><div class="wrap">
+  <div class="head"><h2>Featured articles</h2><p>Practical writing on how traders think, decide, and recover.</p></div>
+  <div class="grid" id="grid"></div>
+  <p id="empty">No articles match your search. Try a different word.</p>
+ </div></section>
+
+ <section id="about"><div class="wrap phil">
+  <div><h2>Your mind is your greatest trading tool.</h2>
+  <p class="lede">Successful trading requires more than technical analysis. Charts show you what price is doing. Your mind decides what you do about it. Lasting results come from awareness, patience, discipline, and execution you can repeat.</p></div>
+  <div class="pillars">
+   <div><h3>Emotional awareness</h3><p>Notice fear, greed, and frustration as they appear, before they place the order.</p></div>
+   <div><h3>Patience</h3><p>Wait for your setup. Most of the edge is in what you choose not to trade.</p></div>
+   <div><h3>Discipline</h3><p>Follow your plan on the days it feels wrong, not only on the days it feels easy.</p></div>
+   <div><h3>Consistent execution</h3><p>Reduce the gap between the trade you planned and the trade you took.</p></div>
+  </div>
+ </div></section>
+
+ <section class="news" id="subscribe"><div class="wrap">
+  <h2>Train your mind. Improve your trading.</h2>
+  <p>Get practical insights on trading psychology and mental performance.</p>
+  <form class="form" id="nf" novalidate><input type="email" id="em" placeholder="Your email address" aria-label="Email address" autocomplete="email" required><button class="btn solid" type="submit">Subscribe</button></form>
+  <div id="msg" role="status"></div>
+ </div></section>
+</main>
+
+<main id="reader"><article class="read">
+ <a class="back" href="#articles">Back to articles</a>
+ <h1 id="rt"></h1><p class="dek" id="rd"></p><div class="meta" id="rm"></div>
+ <div class="thumb" id="ri"></div>
+ <p class="b">Most losses that feel like bad analysis are really lapses in behavior. The setup was fine; the exit was moved, the size was increased, or the plan was abandoned halfway through the trade.</p>
+ <p class="b">The first step is to name the moment it happens. Write down what you felt, what you did, and what your plan said. Within a few weeks the same few patterns will repeat, and a pattern you can name is one you can prepare for.</p>
+ <p class="b">The second step is to shrink the decision. Fixed risk per trade, a checklist before entry, and a rule for when to stop for the day leave less room for emotion to improvise. Discipline is mostly design.</p>
+</article></main>
+
+<footer><div class="wrap">
+ <div class="foot">
+  <div class="logo"><svg><use href="#tp"/></svg><span>TraderPsychology.xyz</span></div>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#articles">Articles</a><a href="#subscribe">Contact</a><a href="#top">Privacy Policy</a></nav>
+ </div>
+ <div class="copy">© 2026 TraderPsychology.xyz. All rights reserved. Educational content only; not financial advice.</div>
+</div></footer>
+
+<script>
+const A=[
+["why-most-traders-lose-control","Why Most Traders Lose Control","The gap between the plan you wrote and the trade you took, and how to close it.","Trading Psychology","8 min","candles"],
+["revenge-trading","The Psychology of Revenge Trading","What happens in your head after a loss, and the rule that interrupts it.","Emotional Discipline","6 min","line"],
+["discipline-over-profits","Discipline Over Profits","Why process scores matter more than the number on your account this week.","Trader Mindset","5 min","steps"],
+["master-trading-emotions","How to Master Trading Emotions","A practical routine for fear, greed, and the urge to act.","Emotional Discipline","7 min","rings"],
+["power-of-patience","The Power of Patience in Trading","Waiting is a position. Learn to hold it without anxiety.","Trader Mindset","5 min","bars"],
+["thinking-in-probabilities","Thinking in Probabilities","Judge decisions by their quality, not by their last outcome.","Risk Management","6 min","bell"]];
+function th(t,s){let r=s*9301+49297,R=()=>(r=(r*9301+49297)%233280)/233280,o='';
+ const st='stroke="#fff" fill="none"';
+ if(t=='candles'){for(let i=0;i<14;i++){const x=30+i*26,y=60+R()*90,h=20+R()*50;o+=`<path d="M${x} ${y-14}v${h+28}" stroke="#777"/><rect x="${x-6}" y="${y}" width="12" height="${h}" fill="${i%3?'#e8e8e8':'#151515'}" stroke="#aaa"/>`}}
+ if(t=='line'){let p='';for(let i=0;i<=20;i++)p+=`${20+i*18},${190-i*5-R()*50} `;o=`<polyline points="${p}" ${st} stroke-width="2"/><path d="M20 215h360" stroke="#333"/>`}
+ if(t=='steps'){for(let i=0;i<7;i++)o+=`<rect x="${40+i*48}" y="${200-i*22}" width="38" height="${22+i*22}" fill="${i==6?'#fff':'#2a2a2a'}"/>`}
+ if(t=='rings'){for(let i=1;i<6;i++)o+=`<circle cx="200" cy="125" r="${i*20}" ${st} stroke-opacity="${1-i*.15}"/>`}
+ if(t=='bars'){for(let i=0;i<16;i++){const h=20+R()*120;o+=`<rect x="${24+i*22}" y="${200-h}" width="10" height="${h}" fill="#bbb"/>`}}
+ if(t=='bell'){o=`<path d="M20 200C100 200 130 40 200 40S300 200 380 200" ${st} stroke-width="2"/><path d="M200 40v160" stroke="#555" stroke-dasharray="4 5"/><path d="M20 200h360" stroke="#333"/>`}
+ return `<svg viewBox="0 0 400 250" role="img" aria-hidden="true">${o}</svg>`}
+const g=document.getElementById('grid');
+g.innerHTML=A.map((a,i)=>`<a class="card${i?'':' lead'}" href="#read-${a[0]}" data-t="${(a[1]+a[2]+a[3]).toLowerCase()}"><div class="thumb">${th(a[5],i+2)}</div><div class="meta">${a[3]} · ${a[4]} read</div><h3>${a[1]}</h3><p>${a[2]}</p></a>`).join('');
+const $=id=>document.getElementById(id);
+function route(){const h=location.hash.slice(1),a=A.find(x=>'read-'+x[0]==h);
+ document.body.classList.toggle('reading',!!a);
+ if(a){$('rt').textContent=a[1];$('rd').textContent=a[2];$('rm').textContent=a[3]+' · '+a[4]+' read';$('ri').innerHTML=th(a[5],3);window.scrollTo(0,0)}
+ $('links').classList.remove('open');$('burger').setAttribute('aria-expanded','false')}
+addEventListener('hashchange',route);route();
+$('burger').onclick=()=>{const o=$('links').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
+$('sbtn').onclick=()=>{const o=$('searchbar').classList.toggle('open');$('sbtn').setAttribute('aria-expanded',o);if(o)$('q').focus()};
+$('q').oninput=e=>{const v=e.target.value.trim().toLowerCase();let n=0;
+ g.querySelectorAll('.card').forEach(c=>{const m=!v||c.dataset.t.includes(v);c.style.display=m?'':'none';n+=m});
+ $('empty').style.display=n?'none':'block';if(v)location.hash='articles'};
+$('nf').onsubmit=e=>{e.preventDefault();const v=$('em').value.trim();
+ $('msg').textContent=/^\S+@\S+\.\S+$/.test(v)?'Thank you. Check your inbox to confirm your subscription.':'Enter a valid email address, for example name@example.com.'};
+</script>
+</body>
+</html>
