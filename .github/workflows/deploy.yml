@@ -25,6 +25,10 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Validate static site and custom domain
+        run: |
+          test -s index.html
+          test "$(cat CNAME)" = "traderpsychology.xyz"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
